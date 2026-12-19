@@ -1,78 +1,82 @@
-# AI 解題室 · AI Unstuck
+# AI Unstuck
 
-> 卡住的時候，先別急著換一個 AI。
+[![tests](https://github.com/stansu/ai-unstuck/actions/workflows/ci.yml/badge.svg)](https://github.com/stansu/ai-unstuck/actions/workflows/ci.yml)
 
-**線上使用：<https://stansu.github.io/ai-unstuck/>** · **原始碼：<https://github.com/stansu/ai-unstuck>**
+> 🌐 English | [繁體中文](README.zh-TW.md)
 
-一個給非工程師的中英文 AI 實戰指南。用三個步驟定位「任務 × 卡點」，產出一份可以立刻照做的診斷：3 個具體動作、一段可複製的提示詞、最容易踩的雷，以及能讓下一個 AI 無縫接手的脈絡包。
+> When you are stuck, do not rush to switch to another AI.
 
-![AI 解題室首頁](docs/preview.png)
+**Live: <https://stansu.github.io/ai-unstuck/>** · **Source: <https://github.com/stansu/ai-unstuck>**
 
-## 這是什麼
+A bilingual (Traditional Chinese / English) practical AI field guide for non-engineers. It uses a three-step diagnostic to locate "task × blocker" and produces an immediately actionable diagnosis: three concrete actions, a copy-ready prompt, the most common traps, and a handoff pack so the next AI can continue without starting over.
 
-很多 AI 卡關不是因為模型不夠聰明，而是因為任務沒有說清楚。這個網站不提供另一份「100 個神奇 prompt」清單，而是幫使用者把問題拆開：
+![AI Unstuck home](docs/preview.png)
 
-- **引導式診斷**：選擇任務 → 選擇卡點 → 選填情境，30 種核心診斷路徑。實際輸出會依你的任務描述、已嘗試方法與最新進展動態組裝，不是 30 段固定文字。
-- **可執行的結果頁**：3 步行動、可複製的客製化提示詞、避免事項與下一步。
-- **AI Handoff 交接包**：把任務、卡點、三步行動、起始提示詞與最新進展打包成一段可直接貼給另一個模型的接手指令。
-- **Markdown 匯出**：下載完整診斷與接手包，可保存、附在信件中，或上傳到其他 AI 工具。
-- **中英雙語**：所有介面與指南內容都有繁體中文與英文版本，可隨時切換。
-- **可分享**：分享連結只包含任務與卡點，不會帶上使用者填寫的文字。
-- **完全靜態**：沒有後端、沒有 API 金鑰、沒有追蹤腳本；輸入只留在瀏覽器。
-- **可直接列印**：結果頁提供列印／存成 PDF 的版面。
-- **無障礙**：鍵盤操作、可見焦點、語意標記、降低動態效果支援；以 axe WCAG 2.2 AA 規則檢查為 0 violations。
+## What it is
 
-### AI 接手包
+Most AI sessions get stuck not because the model is too weak, but because the task was not stated clearly. This site does not offer another "100 magic prompts" list; it helps you break the problem down:
 
-把目前的診斷與最新進展打包，貼給下一個模型繼續處理；也可以下載成 Markdown。
+- **Guided diagnosis** — choose a task → choose a blocker → optionally add context. Thirty core diagnostic paths; the output is assembled dynamically from your task description, what you already tried, and your latest progress rather than being 30 fixed texts.
+- **Actionable result page** — three actions, a customisable copy-ready prompt, traps to avoid and the next step.
+- **AI Handoff pack** — bundles the task, blocker, three actions, starter prompt and latest progress into a continuation prompt and Markdown file you can paste into another model.
+- **Markdown export** — download the full diagnosis and handoff pack for records, e-mail, or another AI tool.
+- **Bilingual** — every screen and guide is available in Traditional Chinese and English and can be switched at any time.
+- **Shareable** — a share link contains only the task and blocker, never the text you typed.
+- **Completely static** — no backend, no API keys, no tracking scripts; input stays in the browser.
+- **Print-friendly** — the result page has a print / save-as-PDF layout.
+- **Accessible** — keyboard operation, visible focus, semantic markup, reduced-motion support; checked with axe WCAG 2.2 AA rules at 0 violations.
 
-![AI 接手包](docs/handoff.png)
+### AI handoff pack
 
-### 五種任務 × 六種卡點
+Bundle the current diagnosis and latest progress and paste it into the next model; it can also be downloaded as Markdown.
 
-| 任務 | 卡點 |
+![AI handoff pack](docs/handoff.png)
+
+### Five tasks × six blockers
+
+| Task | Blocker |
 | --- | --- |
-| 寫作與溝通 | 不知道怎麼問 |
-| 整理與摘要 | 回答很空泛 |
-| 學習與理解 | 怕它亂編 |
-| 規劃與決策 | 格式一直不對 |
-| 資料與表格 | 來回卡住 |
-|  | 不敢貼資料 |
+| Writing & communication | Don't know how to ask |
+| Organise & summarise | The answer is too generic |
+| Learn & understand | Afraid it will hallucinate |
+| Plan & decide | The format is never right |
+| Data & tables | Going back and forth |
+|  | Afraid to paste data |
 
-## 技術架構
+## Architecture
 
 - [Vite](https://vite.dev/) + [React](https://react.dev/) + TypeScript
-- 純 CSS 設計系統，沒有 UI framework 或外部字型請求
-- 使用 hash routing，GitHub Pages 不需要 SPA fallback
-- `base: './'`，可部署在帳號根目錄、專案子路徑或自訂網域
-- 狀態保存：語言存在 `localStorage`；本次診斷草稿與接手包進展存在 `sessionStorage`，關閉分頁即清除
+- Plain CSS design system; no UI framework or external font requests
+- Hash routing, so GitHub Pages needs no SPA fallback
+- `base: './'` works at the account root, a project sub-path or a custom domain
+- State: language in `localStorage`; current diagnosis draft and handoff progress in `sessionStorage` (cleared when the tab closes)
 
 ```text
 src/
-├── App.tsx                 # 路由、語言、草稿狀態
+├── App.tsx                 routing, language, draft state
 ├── components/
-│   ├── Chrome.tsx          # Header、Footer、品牌標記
-│   └── Icons.tsx           # 內嵌 SVG 圖示
+│   ├── Chrome.tsx          header, footer, brand markup
+│   └── Icons.tsx           inline SVG icons
 ├── content/
-│   ├── types.ts            # 內容模型與 ID 驗證
-│   ├── zh.ts               # 繁體中文內容
-│   ├── en.ts               # 英文內容
-│   └── prompt.ts           # 提示詞組裝邏輯
+│   ├── types.ts            content model and ID validation
+│   ├── zh.ts               Traditional Chinese copy
+│   ├── en.ts               English copy
+│   └── prompt.ts           prompt assembly logic
 ├── lib/
-│   ├── clipboard.ts        # 複製與 Web Share
-│   ├── download.ts         # Markdown 下載
-│   ├── draft.ts            # 診斷草稿型別
-│   └── router.ts           # Hash 路由
+│   ├── clipboard.ts        copy and Web Share
+│   ├── download.ts         Markdown download
+│   ├── draft.ts            diagnosis draft type
+│   └── router.ts           hash routing
 ├── pages/
 │   ├── Home.tsx
 │   ├── Wizard.tsx
 │   └── Result.tsx
-└── styles.css              # 設計 token、版面、響應式與列印樣式
+└── styles.css              design tokens, layout, responsive and print styles
 ```
 
-## 本機開發
+## Local development
 
-需求：Node.js 20.19+（建議 22）。
+Requires Node.js 20.19+ (22 recommended).
 
 ```bash
 npm install
@@ -80,50 +84,54 @@ npm run dev       # http://127.0.0.1:5173
 npm run typecheck
 npm run build
 npm run preview
+npm test
 ```
 
-## 編輯內容
+> Tests use Node's built-in test runner with TypeScript type stripping; use Node 22 (CI uses Node 22). The production build still needs only Node 20.19+.
 
-內容與介面文案集中在：
+## Editing content
 
-- `src/content/zh.ts`：繁體中文
-- `src/content/en.ts`：英文
-- `src/content/types.ts`：欄位定義
+Copy and UI strings are centralised in:
 
-每個卡點包含：
+- `src/content/zh.ts` — Traditional Chinese
+- `src/content/en.ts` — English
+- `src/content/types.ts` — field definitions
 
-- `steps`：結果頁的三步行動
-- `promptRules`：會自動組進提示詞的規則
-- `avoid`：最容易踩的雷
-- `related`：結果頁的延伸卡點
+Each blocker contains `steps` (the three actions), `promptRules` (rules injected into the prompt), `avoid` (traps), and `related` (further blockers). When adding a task or blocker, update `GOAL_IDS` / `PAIN_IDS`, both languages, and `goalIcons` / `painIcons`. TypeScript verifies that both language structures are complete.
 
-若新增任務或卡點，請同步更新 `GOAL_IDS` / `PAIN_IDS`、兩種語言的內容，以及 `goalIcons` / `painIcons` 對應圖示。TypeScript 會檢查兩種語言的結構是否完整。
+## Deploy to GitHub Pages
 
-## 部署到 GitHub Pages
+1. Create a public repository (e.g. `ai-unstuck`).
+2. Push this project to `main`.
+3. Repository **Settings → Pages**, set **Source** to **GitHub Actions**.
+4. `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
+5. The site is served at `https://<user>.github.io/ai-unstuck/`.
 
-1. 在 GitHub 建立一個 public repo，例如 `ai-unstuck`。
-2. 將此專案推到 `main` 分支。
-3. 到 repo 的 **Settings → Pages**，把 **Source** 設為 **GitHub Actions**。
-4. `.github/workflows/deploy.yml` 會在每次 push 到 `main` 時建置並部署。
-5. 網站會位於 `https://<你的帳號>.github.io/ai-unstuck/`。
+No change to `base` in `vite.config.ts` is needed.
 
-不需要修改 `vite.config.ts` 的 `base`；目前的相對路徑設定可以直接運作在專案子路徑。
+## Privacy and limits
 
-## 隱私與限制
-
-- 這是一份靜態指南，不會即時呼叫 ChatGPT、Claude 或 Gemini；提示詞需由使用者自行貼到 AI 工具。
-- 網站沒有後端、資料庫、API 金鑰或分析工具。
-- 語言選擇存在瀏覽器；診斷草稿只存在目前分頁的 `sessionStorage`，分享連結不會包含草稿文字。
-- 指南內容是一般性建議，不構成法律、資安、財務或醫療專業意見。處理機密資料前，請依公司政策與工具條款判斷。
+- This is a static guide; it does not call ChatGPT, Claude or Gemini directly. Prompts are pasted into your AI tool by you.
+- No backend, database, API keys or analytics.
+- Language is stored in the browser; the draft lives only in the current tab's `sessionStorage`; share links do not include draft text.
+- The guide is general advice, not legal, security, financial or medical advice. Check company policy and tool terms before handling sensitive data.
 
 ## Roadmap
 
-- [ ] 卡點搜尋與標籤篩選
-- [ ] 更多任務（客服、業務、人資、教學）
-- [x] 一鍵下載 Markdown / 複製完整診斷
-- [ ] 使用者自訂情境範本（仍維持純前端）
-- [ ] 可選的網站分析（預設關閉）
+- [ ] Blocker search and tag filtering
+- [ ] More tasks (customer service, sales, HR, teaching)
+- [x] One-click Markdown download / copy full diagnosis
+- [ ] User-defined context templates (still frontend-only)
+- [ ] Optional site analytics (off by default)
 
-## English
+## Tests
 
-**AI Unstuck** is a bilingual, static field guide for everyday AI users. A three-step diagnostic maps a task and a blocker to a practical playbook, a copy-ready prompt, and the traps to avoid. The result can also be exported as an AI handoff pack—a structured continuation prompt and Markdown file that let another model pick up without starting over. Built with Vite, React, and TypeScript; deployed with GitHub Actions to GitHub Pages. No backend, no API keys, no tracking. See `src/content/en.ts` for all English copy and the sections above for local development and deployment.
+```bash
+npm test
+```
+
+6 tests (`node --test` with Node 22 TypeScript type stripping) cover zh/en content parity, each blocker's steps (3), prompt rules, traps and valid related links, prompt assembly in both languages, the handoff prompt, and the Markdown export. CI runs `npm run typecheck` and `npm test` on Node 22 in `.github/workflows/ci.yml`.
+
+## License
+
+No license file yet. See the repository for the current status.
